@@ -1,19 +1,20 @@
 .button {
     display: inline-flex;
-    inline-size: fit-content;
+    min-block-size: var(--button-height);
     max-inline-size: 100%;
-    min-block-size: var(--control-height);
     align-items: center;
     justify-content: center;
     gap: var(--space-3);
     padding: var(--space-2) var(--space-5);
+    border: var(--stroke) solid transparent;
     border-radius: var(--radius-button);
     background: var(--button-bg);
-    box-shadow: var(--shadow-raised);
-    color: var(--button-color);
-    font-weight: var(--weight-heavy);
+    color: var(--button-text);
+    font-size: var(--type-sm);
+    font-weight: var(--weight-strong);
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .button img {
@@ -26,38 +27,25 @@
 
 .button:active {
     background: var(--button-active-bg);
-    box-shadow: var(--shadow-inset);
 }
 
-.button--nav,
-.button--soft {
-    color: var(--button-light-color);
+.button--light {
+    border-color: var(--line);
+    background: var(--button-light-bg);
+    color: var(--button-light-text);
 }
 
-.button--nav {
-    min-block-size: calc(var(--tap-size) + var(--space-1));
-    padding-inline: clamp(var(--space-3), 1.65vw, var(--space-6));
-    background: var(--button-nav-bg);
-    font-size: var(--text-sm);
+.button--light:hover {
+    background: var(--button-light-hover-bg);
 }
 
-.button--nav:hover {
-    background: var(--button-nav-hover-bg);
+.button--light:active {
+    background: var(--button-light-active-bg);
 }
 
-.button--nav:active {
-    background: var(--button-nav-active-bg);
-}
-
-.button--soft {
-    min-block-size: var(--tap-size);
-    background: var(--button-soft-bg);
-}
-
-.button--soft:hover {
-    background: var(--button-soft-hover-bg);
-}
-
-.button--soft:active {
-    background: var(--button-soft-active-bg);
+.button:disabled {
+    border-color: var(--line);
+    background: var(--button-disabled-bg);
+    color: var(--button-disabled-text);
+    cursor: default;
 }

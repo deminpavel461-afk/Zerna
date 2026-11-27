@@ -4,12 +4,25 @@
     min-block-size: var(--tap-size);
     align-items: center;
     gap: var(--space-3);
-    color: var(--wordmark-color);
-    font: var(--weight-normal) var(--text-wordmark) / var(--leading-heading) var(--font-heading);
-    letter-spacing: var(--tracking-heading);
+    color: var(--brand-text);
+    font: var(--weight-display) 1.8125rem / 1 var(--font-display);
+    letter-spacing: var(--tracking-display);
     text-decoration: none;
 }
 
-.wordmark img {
+.wordmark__mark {
+    display: grid;
+    inline-size: 3.0625rem;
+    block-size: 3.0625rem;
     flex: none;
+    place-items: center;
+    border-radius: var(--radius-round);
+    background: var(--brand-mark);
+}
+
+.wordmark__caption {
+    display: block;
+    margin-block-start: var(--space-1);
+    font: var(--weight-medium) var(--type-xs) / 1.2 var(--font-body);
+    letter-spacing: normal;
 }

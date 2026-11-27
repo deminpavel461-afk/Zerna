@@ -3,229 +3,299 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Кофейня «Зерна» на проспекте Художников, 43/14 в Санкт-Петербурге. Кофе на месте и с собой, зёрна, молотый кофе и фирменные аксессуары. Ежедневно с 09:00 до 22:00.">
+    <meta name="description" content="Кофейня «Зерна» в Санкт-Петербурге. Кофе и выпечка на проспекте Художников, 43/14. Ежедневно с 09:00 до 22:00.">
     <title>Зерна — кофейня на проспекте Художников</title>
     <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/main.js" defer></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">К содержанию</a>
-    <header class="site-header">
-        <div class="container site-header__inner">
-            <a class="wordmark" href="#top" aria-label="Зерна, к началу страницы">
-                <img src="assets/icons/coffee.svg" alt="" width="28" height="28">
-                <span>Зерна</span>
+    <div class="page">
+        <header class="site-header">
+            <div class="container site-header__inner">
+                <a class="wordmark" href="#top" aria-label="Зерна, к началу страницы">
+                <span class="wordmark__mark"><img src="assets/icons/sprout-light.svg" alt="" width="27" height="27"></span>
+                <span>Зерна<small class="wordmark__caption">кофейня</small></span>
             </a>
-            <nav class="site-header__nav" aria-label="Разделы лендинга">
-                <a class="button button--nav" href="#menu">Меню</a>
-                <a class="button button--nav" href="#coffee-home">Кофе домой</a>
-                <a class="button button--nav" href="#gifts">Подарки</a>
-                <a class="button button--nav" href="#faq">Вопросы</a>
-            </nav>
-            <a class="button button--soft site-header__route" href="#visit">
-                Как добраться <img src="assets/icons/map-pin.svg" alt="" width="18" height="18">
-            </a>
-        </div>
-    </header>
-
-    <main id="main">
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero__inner">
-                <div class="hero__content">
-                    <a class="hero__location" href="#visit">
-                        <img src="assets/icons/map-pin.svg" alt="" width="17" height="17"> Художников 43/14
-                    </a>
-                    <h1 class="hero__title" id="hero-title">Свой кофе <span class="hero__accent">по пути.</span></h1>
-                    <p class="hero__description">Загляните за чашкой, возьмите кофе с собой или выберите зёрна и подарки для дома.</p>
-                    <a class="button hero__route" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~60.053516%2C30.358852&amp;rtt=pd">
-                        Построить маршрут <img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20">
-                    </a>
-                    <p class="hero__hours">Ежедневно <time datetime="09:00">09:00</time>–<time datetime="22:00">22:00</time></p>
-                </div>
-                <div class="image-frame">
-                    <img class="image-frame__image" src="assets/images/zerna-hero.webp" alt="" width="1200" height="1000" fetchpriority="high">
-                </div>
+                <nav class="site-header__nav" aria-label="Разделы лендинга">
+                    <a href="#menu">Меню</a>
+                    <a href="#benefits">Почему у нас</a>
+                    <a href="#atmosphere">Атмосфера</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#visit">Контакты</a>
+                </nav>
+                <a class="button site-header__book" href="#order" data-order-link="reservation">Заказать столик <img src="assets/icons/arrow-diagonal.svg" alt="" width="18" height="18"></a>
             </div>
-        </section>
+        </header>
 
-        <section class="assortment section" id="menu" aria-labelledby="menu-title">
-            <div class="container">
-                <div class="assortment__heading">
-                    <div>
-                        <p class="section-label">Меню напитков</p>
-                        <h2 class="section-title" id="menu-title">Что вам налить?</h2>
-                    </div>
-                    <p class="section-copy">Забегайте за любимым напитком. Сразу скажите бариста, если берёте с собой.</p>
-                </div>
-                <ul class="assortment__grid">
-                    <li class="assortment__card">
-                        <span class="assortment__icon"><img src="assets/icons/coffee.svg" alt="" width="24" height="24"></span>
-                        <h3 class="assortment__name">Эспрессо</h3>
-                        <p class="assortment__description">Насыщенный и короткий</p>
-                    </li>
-                    <li class="assortment__card assortment__card--sage">
-                        <span class="assortment__icon"><img src="assets/icons/cup-to-go.svg" alt="" width="24" height="24"></span>
-                        <h3 class="assortment__name">Капучино</h3>
-                        <p class="assortment__description">Эспрессо и нежная молочная пена</p>
-                    </li>
-                    <li class="assortment__card assortment__card--mint">
-                        <span class="assortment__icon"><img src="assets/icons/droplet.svg" alt="" width="24" height="24"></span>
-                        <h3 class="assortment__name">Фильтр</h3>
-                        <p class="assortment__description">Чёрный кофе с мягким вкусом</p>
-                    </li>
-                    <li class="assortment__card assortment__card--peach">
-                        <span class="assortment__icon"><img src="assets/icons/milk.svg" alt="" width="24" height="24"></span>
-                        <h3 class="assortment__name">Латте</h3>
-                        <p class="assortment__description">Мягкий кофе с молоком</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="coffee-pause section" aria-labelledby="pause-title">
-            <div class="container coffee-pause__inner">
-                <div class="image-frame image-frame--sage">
-                    <img class="image-frame__image" src="assets/images/zerna-pause.webp" alt="" width="1200" height="874" loading="lazy">
-                </div>
-                <div class="coffee-pause__content">
-                    <p class="section-label">Кофе по соседству</p>
-                    <h2 class="section-title" id="pause-title">По пути или на паузу</h2>
-                    <p class="section-copy">Гуляете по району или идёте по делам? Загляните на Художников, 43/14.</p>
-                    <div class="coffee-pause__option">
-                        <span class="coffee-pause__icon"><img src="assets/icons/cup-to-go.svg" alt="" width="23" height="23"></span>
-                        <div>
-                            <h3 class="coffee-pause__name">С собой</h3>
-                            <p class="coffee-pause__description">Если торопитесь, скажите бариста, что берёте кофе с собой.</p>
+        <main id="main" tabindex="-1">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="container hero__inner">
+                    <div class="hero__copy">
+                        <p class="section-label">Санкт-Петербург · Художников 43/14</p>
+                        <h1 class="hero__title" id="hero-title">Свежая обжарка, тёплая выпечка и место, где хочется остаться</h1>
+                        <p class="hero__description">Печной круассан, кофе за 2 минуты и розетка у каждого столика. Забирайте с собой или оставайтесь работать.</p>
+                        <div class="actions">
+                            <a class="button button--light" href="#menu">Посмотреть меню <img src="assets/icons/arrow-down.svg" alt="" width="18" height="18"></a>
+                            <a class="button" href="#order" data-order-link="delivery">Заказать доставку <img src="assets/icons/arrow-diagonal.svg" alt="" width="18" height="18"></a>
                         </div>
                     </div>
-                    <div class="coffee-pause__option">
-                        <span class="coffee-pause__icon coffee-pause__icon--sage"><img src="assets/icons/armchair.svg" alt="" width="23" height="23"></span>
-                        <div>
-                            <h3 class="coffee-pause__name">В кофейне</h3>
-                            <p class="coffee-pause__description">Сделайте перерыв за чашкой кофе и продолжайте прогулку, когда захочется.</p>
-                        </div>
-                    </div>
+                    <img class="hero__image" src="assets/images/hero.webp" alt="Кофе и круассан на столике у окна кофейни" width="1250" height="1042" fetchpriority="high">
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="home-coffee section" id="coffee-home" aria-labelledby="home-coffee-title">
-            <div class="container">
-                <div class="home-coffee__panel">
-                    <div class="home-coffee__content">
-                        <p class="section-label">Кофе для дома</p>
-                        <h2 class="section-title" id="home-coffee-title">Зёрна под ваш вкус</h2>
-                        <p class="section-copy">Расскажите бариста, какой кофе любите и как завариваете. Поможем выбрать зёрна и помол для вашей чашки.</p>
-                        <ul class="home-coffee__methods" aria-label="Способы заваривания">
-                            <li>Турка</li>
-                            <li>Френч-пресс</li>
-                            <li>Фильтр</li>
-                            <li>Кофемашина</li>
-                        </ul>
-                        <div class="home-coffee__pack">
-                            <span class="home-coffee__icon"><img src="assets/icons/coffee.svg" alt="" width="25" height="25"></span>
-                            <div>
-                                <h3 class="home-coffee__name">Кофе в пачках</h3>
-                                <p class="home-coffee__description">Зерновой и молотый</p>
+            <section class="benefits section" id="benefits" aria-labelledby="benefits-title">
+                <div class="container">
+                    <h2 class="section-title" id="benefits-title">Почему у нас</h2>
+                    <ul class="benefits__grid">
+                        <li class="benefits__item">
+                            <span class="benefits__icon"><img src="assets/icons/flame.svg" alt="" width="28" height="28"></span>
+                            <h3 class="benefits__title">Обжарка каждую неделю</h3>
+                            <p>Зерно не лежит на складе, вкус всегда яркий.</p>
+                        </li>
+                        <li class="benefits__item">
+                            <span class="benefits__icon"><img src="assets/icons/croissant.svg" alt="" width="28" height="28"></span>
+                            <h3 class="benefits__title">Выпечка из своей печи</h3>
+                            <p>Круассаны и десерты печём с утра, к 8:00 всё свежее.</p>
+                        </li>
+                        <li class="benefits__item">
+                            <span class="benefits__icon"><img src="assets/icons/laptop.svg" alt="" width="28" height="28"></span>
+                            <h3 class="benefits__title">Комфорт для работы</h3>
+                            <p>Тихо, розетки, большие столы и Wi‑Fi.</p>
+                        </li>
+                        <li class="benefits__item">
+                            <span class="benefits__icon"><img src="assets/icons/zap.svg" alt="" width="28" height="28"></span>
+                            <h3 class="benefits__title">Кофе за 2 минуты</h3>
+                            <p>Без очередей, даже в утренний час пик.</p>
+                        </li>
+                        <li class="benefits__item">
+                            <span class="benefits__icon"><img src="assets/icons/coffee.svg" alt="" width="28" height="28"></span>
+                            <h3 class="benefits__title">Каждый 5‑й кофе — бесплатно</h3>
+                            <p>Карта лояльности без приложения.</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="menu section" id="menu" aria-labelledby="menu-title">
+                <div class="container menu__panel">
+                    <h2 class="section-title" id="menu-title">Что у нас сегодня</h2>
+                    <p class="section-copy">Напитки, десерты и завтраки</p>
+                    <ul class="menu__grid">
+                        <li class="menu__item">
+                            <img class="menu__image" src="assets/images/cappuccino-full.webp" alt="" width="760" height="654" loading="lazy">
+                            <div class="menu__item-copy">
+                                <p class="menu__category">Напитки</p>
+                                <h3 class="menu__name">Капучино</h3>
+                                <p class="menu__price">260 ₽</p>
                             </div>
+                        </li>
+                        <li class="menu__item">
+                            <img class="menu__image" src="assets/images/croissant-full.webp" alt="" width="760" height="654" loading="lazy">
+                            <div class="menu__item-copy">
+                                <p class="menu__category">Десерты</p>
+                                <h3 class="menu__name">Миндальный круассан</h3>
+                                <p class="menu__price">290 ₽</p>
+                            </div>
+                        </li>
+                        <li class="menu__item">
+                            <img class="menu__image" src="assets/images/syrniki-full.webp" alt="" width="760" height="654" loading="lazy">
+                            <div class="menu__item-copy">
+                                <p class="menu__category">Завтраки</p>
+                                <h3 class="menu__name">Сырники</h3>
+                                <p class="menu__price">390 ₽</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="menu__footer">
+                        <p>Позиции и цены приведены для примера.</p>
+                        <div class="actions">
+                            <button class="button button--light" type="button" disabled aria-describedby="phone-note">Позвонить <img src="assets/icons/phone.svg" alt="" width="18" height="18"></button>
+                            <a class="button" href="#order" data-order-link="delivery">Заказать доставку <img src="assets/icons/arrow-diagonal.svg" alt="" width="18" height="18"></a>
                         </div>
                     </div>
-                    <div class="image-frame image-frame--sage">
-                        <img class="image-frame__image" src="assets/images/zerna-beans.webp" alt="" width="1200" height="960" loading="lazy">
+                </div>
+            </section>
+
+            <section class="coffee-process section" aria-labelledby="process-title">
+                <div class="container coffee-process__panel">
+                    <div class="coffee-process__copy">
+                        <p class="section-label">Как мы готовим кофе</p>
+                        <h2 class="section-title" id="process-title">От зерна до чашки за одну обжарку</h2>
+                        <p class="section-copy">Обжариваем зёрна раз в неделю. От выбора зерна и помола до настройки кофемашины — каждый этап влияет на вкус в чашке.</p>
+                        <ul class="coffee-process__steps">
+                            <li><img src="assets/icons/sprout.svg" alt="" width="30" height="30"> Зерно</li>
+                            <li><img src="assets/icons/flame.svg" alt="" width="30" height="30"> Обжарка</li>
+                            <li><img src="assets/icons/coffee.svg" alt="" width="30" height="30"> Чашка кофе</li>
+                        </ul>
+                    </div>
+                    <img class="coffee-process__image" src="assets/images/roast-zerna.webp" alt="Пачка кофе с логотипом «Зерна» рядом с ростером и обжаренными зёрнами" width="1260" height="840" loading="lazy">
+                </div>
+            </section>
+
+            <section class="atmosphere section" id="atmosphere" aria-labelledby="atmosphere-title">
+                <div class="container">
+                    <h2 class="section-title" id="atmosphere-title">Место, куда возвращаются</h2>
+                    <p class="section-copy">Загляните за кофе, устройтесь с ноутбуком или выберите что-нибудь к чашке у витрины.</p>
+                    <div class="atmosphere__grid">
+                        <figure class="atmosphere__tile atmosphere__tile--interior">
+                            <img src="assets/images/interior.webp" alt="" width="840" height="416" loading="lazy">
+                            <figcaption>Зал</figcaption>
+                        </figure>
+                        <figure class="atmosphere__tile atmosphere__tile--barista">
+                            <img src="assets/images/barista.webp" alt="" width="840" height="416" loading="lazy">
+                            <figcaption>Бариста</figcaption>
+                        </figure>
+                        <figure class="atmosphere__tile atmosphere__tile--display">
+                            <img src="assets/images/display.webp" alt="" width="840" height="416" loading="lazy">
+                            <figcaption>Витрина</figcaption>
+                        </figure>
+                        <figure class="atmosphere__tile atmosphere__tile--guests">
+                            <img src="assets/images/guests.webp" alt="" width="840" height="416" loading="lazy">
+                            <figcaption>Гости с ноутбуками</figcaption>
+                        </figure>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="gifts section" id="gifts" aria-labelledby="gifts-title">
-            <div class="container gifts__inner">
-                <div>
-                    <p class="section-label">С собой в подарок</p>
-                    <h2 class="section-title" id="gifts-title">Кофейные подарки</h2>
-                    <p class="section-copy">Выберите кофе в подарок или полезную вещь для своей кофейной полки.</p>
+            <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+                <div class="container">
+                    <div class="reviews__header">
+                        <div>
+                            <h2 class="section-title" id="reviews-title">Отзывы гостей</h2>
+                            <p class="section-copy">Примеры для макета. Авторы вымышлены, портреты иллюстративные.</p>
+                        </div>
+                        <ul class="reviews__sources" aria-label="Площадки с отзывами">
+                            <li><img src="assets/icons/star.svg" alt="" width="20" height="20"> <span><strong>Яндекс Карты</strong><small>Рейтинг уточняется</small></span></li>
+                            <li><img src="assets/icons/star.svg" alt="" width="20" height="20"> <span><strong>2ГИС</strong><small>Рейтинг уточняется</small></span></li>
+                        </ul>
+                    </div>
+                    <div class="reviews__grid">
+                        <article class="reviews__card">
+                            <div class="reviews__author">
+                                <img class="reviews__portrait" src="assets/images/review-alexey.webp" alt="" width="62" height="62" loading="lazy">
+                                <p><strong>Алексей</strong><span>Кофе с собой</span></p>
+                            </div>
+                            <h3 class="reviews__title"><img src="assets/icons/quote.svg" alt="" width="18" height="18"> Капучино по дороге</h3>
+                            <blockquote>«Зашёл за капучино по дороге на работу. Попросил сделать напиток с собой и без сиропа. Забрал стакан и продолжил путь до метро.»</blockquote>
+                            <p class="reviews__example">Пример отзыва</p>
+                        </article>
+                        <article class="reviews__card">
+                            <div class="reviews__author">
+                                <img class="reviews__portrait" src="assets/images/review-marina.webp" alt="" width="62" height="62" loading="lazy">
+                                <p><strong>Марина</strong><span>Выпечка</span></p>
+                            </div>
+                            <h3 class="reviews__title"><img src="assets/icons/quote.svg" alt="" width="18" height="18"> Завтрак у окна</h3>
+                            <blockquote>«Взяла кофе и миндальный круассан. У круассана хрустящая корочка, а внутри мягкая миндальная начинка. Села у окна и спокойно позавтракала перед прогулкой.»</blockquote>
+                            <p class="reviews__example">Пример отзыва</p>
+                        </article>
+                        <article class="reviews__card">
+                            <div class="reviews__author">
+                                <img class="reviews__portrait" src="assets/images/review-anna.webp" alt="" width="62" height="62" loading="lazy">
+                                <p><strong>Анна</strong><span>Работа в кофейне</span></p>
+                            </div>
+                            <h3 class="reviews__title"><img src="assets/icons/quote.svg" alt="" width="18" height="18"> Столик для ноутбука</h3>
+                            <blockquote>«Зашла с ноутбуком между встречами. Выбрала столик у розетки, подключилась к Wi‑Fi и разобрала почту за чашкой фильтра. В зале было тихо.»</blockquote>
+                            <p class="reviews__example">Пример отзыва</p>
+                        </article>
+                    </div>
                 </div>
-                <ul class="gifts__grid">
-                    <li class="gifts__card">
-                        <div class="gifts__art"><span class="gifts__medallion"><img src="assets/icons/gift.svg" alt="" width="44" height="44"></span></div>
-                        <h3 class="gifts__name">Кофе в подарок</h3>
-                        <p class="gifts__description">Пачка зёрен или молотого кофе</p>
-                    </li>
-                    <li class="gifts__card gifts__card--mint">
-                        <div class="gifts__art"><span class="gifts__medallion"><img src="assets/icons/coffee.svg" alt="" width="44" height="44"></span></div>
-                        <h3 class="gifts__name">Фирменные вещи</h3>
-                        <p class="gifts__description">Кружки и термосы для дома, работы и прогулок</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
+            </section>
 
-        <section class="coffee-guide section" aria-labelledby="guide-title">
-            <div class="container">
-                <div class="coffee-guide__panel">
-                    <div class="coffee-guide__art"><span class="coffee-guide__medallion"><img src="assets/icons/coffee.svg" alt="" width="44" height="44"></span></div>
+            <section class="visit section" id="visit" aria-labelledby="visit-title">
+                <div class="container visit__inner">
                     <div>
-                        <p class="section-label">Пример подбора</p>
-                        <h2 class="section-title coffee-guide__title" id="guide-title">Любите мягкий кофе без кислинки?</h2>
-                        <p class="section-copy">Для френч-пресса можно подобрать зёрна с шоколадными нотами и более крупный помол. Расскажите бариста, какой вкус вам нравится.</p>
+                        <h2 class="section-title" id="visit-title">Ждём вас в гости!</h2>
+                        <address class="visit__details">
+                            <p><img src="assets/icons/map-pin.svg" alt="" width="23" height="23"> <span>Санкт-Петербург, проспект Художников, 43/14</span></p>
+                            <p><img src="assets/icons/timer.svg" alt="" width="23" height="23"> <span>Ежедневно с <time datetime="09:00">09:00</time> до <time datetime="22:00">22:00</time></span></p>
+                            <p><img src="assets/icons/signpost.svg" alt="" width="23" height="23"> <span>Ориентир — Сиреневый бульвар</span></p>
+                        </address>
+                        <div class="actions">
+                            <button class="button button--light" type="button" disabled aria-describedby="phone-note">Позвонить <img src="assets/icons/phone.svg" alt="" width="18" height="18"></button>
+                            <a class="button button--light" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~60.053516%2C30.358852&amp;rtt=pd">Построить маршрут <img src="assets/icons/arrow-diagonal.svg" alt="" width="18" height="18"></a>
+                        </div>
+                        <p class="visit__note" id="phone-note">Номер телефона уточняется.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="faq section" id="faq" aria-labelledby="faq-title">
-            <div class="container faq__inner">
-                <div>
-                    <p class="section-label">Перед визитом</p>
-                    <h2 class="section-title" id="faq-title">Частые вопросы</h2>
-                </div>
-                <div class="faq__items">
-                    <details class="faq__item" open>
-                        <summary class="faq__question">Сколько стоят напитки, зёрна и аксессуары?</summary>
-                        <p class="faq__answer">Актуальные цены на напитки, кофе в пачках и фирменные вещи можно уточнить в кофейне.</p>
-                    </details>
-                    <details class="faq__item" open>
-                        <summary class="faq__question">Можно ли сделать предзаказ?</summary>
-                        <p class="faq__answer">Уточните в кофейне, можно ли подготовить заказ к вашему визиту.</p>
-                    </details>
-                    <details class="faq__item" open>
-                        <summary class="faq__question">Когда можно зайти?</summary>
-                        <p class="faq__answer">Кофейня открыта ежедневно с 09:00 до 22:00.</p>
-                    </details>
-                    <details class="faq__item" open>
-                        <summary class="faq__question">Можно ли взять кофе с собой?</summary>
-                        <p class="faq__answer">Да, скажите бариста при заказе, что берёте напиток с собой.</p>
-                    </details>
-                    <details class="faq__item" open>
-                        <summary class="faq__question">Поможете подобрать зёрна и помол для дома?</summary>
-                        <p class="faq__answer">Да. Расскажите, какой вкус любите и как завариваете кофе. Бариста поможет выбрать зёрна и подходящий помол.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="visit section" id="visit" aria-labelledby="visit-title">
-            <div class="container visit__inner">
-                <div>
-                    <p class="section-label">Заглядывайте</p>
-                    <h2 class="section-title" id="visit-title">Увидимся за кофе!</h2>
-                    <address class="visit__address">Санкт-Петербург, проспект Художников, 43/14</address>
-                    <p class="visit__hours">Ежедневно <time datetime="09:00">09:00</time>–<time datetime="22:00">22:00</time></p>
-                    <a class="button visit__route" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~60.053516%2C30.358852&amp;rtt=pd">
-                        Построить маршрут <img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20">
+                    <a class="visit__map-link" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~60.053516%2C30.358852&amp;rtt=pd" aria-label="Построить маршрут в Яндекс Картах">
+                        <img src="assets/images/neighborhood.webp" alt="Схема расположения кофейни у проспекта Художников и Сиреневого бульвара" width="1478" height="852" loading="lazy">
                     </a>
                 </div>
-                <img class="visit__map" src="assets/images/zerna-neighborhood.webp" alt="Схема района с отметкой «Зерна» у проспекта Художников и Сиреневого бульвара." width="1522" height="814" loading="lazy">
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <a class="wordmark" href="#top" aria-label="Зерна, к началу страницы">
-                <img src="assets/icons/coffee.svg" alt="" width="28" height="28">
+            <section class="order section" id="order" aria-labelledby="order-title">
+                <div class="container order__panel">
+                    <div class="order__copy">
+                        <h2 class="section-title" id="order-title">Как вам удобно?</h2>
+                        <p class="section-copy">Закажите доставку, забронируйте столик или попросите подготовить кофе к вашему визиту.</p>
+                        <img src="assets/icons/coffee.svg" alt="" width="44" height="44">
+                        <p class="order__hours">Ежедневно 09:00–22:00</p>
+                    </div>
+                    <form class="order-form" data-order-form aria-describedby="order-note">
+                        <fieldset class="order-form__fieldset">
+                            <legend class="visually-hidden">Вид заявки</legend>
+                            <input class="visually-hidden order-form__choice" type="radio" name="order-type" value="preorder" id="type-preorder">
+                            <input class="visually-hidden order-form__choice" type="radio" name="order-type" value="reservation" id="type-reservation">
+                            <input class="visually-hidden order-form__choice" type="radio" name="order-type" value="delivery" id="type-delivery" checked>
+                            <div class="order-form__tabs">
+                                <label for="type-preorder">Предзаказ</label>
+                                <label for="type-reservation">Бронь столика</label>
+                                <label for="type-delivery">Доставка</label>
+                            </div>
+                            <div class="order-form__fields">
+                                <label class="order-form__field" for="order-name">Имя
+                                    <input type="text" id="order-name" autocomplete="name" placeholder="Как к вам обращаться">
+                                </label>
+                                <label class="order-form__field" for="order-phone">Телефон
+                                    <input type="tel" id="order-phone" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+                                </label>
+                            </div>
+                            <div class="order-form__variants">
+                                <div class="order-form__fields order-form__variant order-form__variant--preorder">
+                                    <label class="order-form__field order-form__field--wide" for="preorder-items">Позиции заказа
+                                        <input type="text" id="preorder-items" placeholder="Что приготовить">
+                                    </label>
+                                    <label class="order-form__field" for="preorder-date">Дата самовывоза <input type="date" id="preorder-date"></label>
+                                    <label class="order-form__field" for="preorder-time">Время самовывоза <input type="time" id="preorder-time"></label>
+                                </div>
+                                <div class="order-form__fields order-form__variant order-form__variant--reservation">
+                                    <label class="order-form__field" for="reservation-date">Дата и время <input type="datetime-local" id="reservation-date"></label>
+                                    <label class="order-form__field" for="reservation-count">Количество гостей <input type="number" id="reservation-count" min="1" step="1" inputmode="numeric" placeholder="Укажите число гостей"></label>
+                                </div>
+                                <div class="order-form__fields order-form__variant order-form__variant--delivery">
+                                    <label class="order-form__field order-form__field--wide" for="delivery-items">Позиции заказа
+                                        <input type="text" id="delivery-items" placeholder="Что приготовить">
+                                    </label>
+                                    <label class="order-form__field order-form__field--wide" for="delivery-address">Адрес доставки
+                                        <input type="text" id="delivery-address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+                                    </label>
+                                </div>
+                            </div>
+                            <label class="order-form__field" for="order-comment">Комментарий
+                                <textarea id="order-comment" rows="2" placeholder="Необязательно"></textarea>
+                            </label>
+                        </fieldset>
+                        <div class="order-form__footer">
+                            <p id="order-note">Демонстрационная форма. Отправка будет доступна после подключения приёма заявок.</p>
+                            <button class="button" type="button" disabled>Отправить заявку <img src="assets/icons/arrow-diagonal.svg" alt="" width="18" height="18"></button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer dark-mode">
+            <div class="container site-footer__inner">
+                <a class="wordmark wordmark--footer" href="#top" aria-label="Зерна, к началу страницы">
+                <span class="wordmark__mark"><img src="assets/icons/sprout-light.svg" alt="" width="27" height="27"></span>
                 <span>Зерна</span>
             </a>
-            <a class="site-footer__link" href="#visit">Художников 43/14</a>
-        </div>
-    </footer>
+                <nav class="site-footer__nav" aria-label="Ссылки внизу страницы">
+                    <a href="#menu">Меню</a>
+                    <a href="#visit">Контакты</a>
+                </nav>
+            </div>
+        </footer>
+    </div>
 </body>
 </html>

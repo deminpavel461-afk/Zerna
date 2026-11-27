@@ -2,11 +2,11 @@
     box-sizing: border-box;
 }
 
-body, h1, h2, h3, p, ul, dl, dd {
+body, h1, h2, h3, p, ul, figure, blockquote, fieldset {
     margin: 0;
 }
 
-ul {
+ul, fieldset {
     padding: 0;
 }
 
@@ -16,5 +16,10 @@ img {
 }
 
 a {
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
     color: inherit;
 }
