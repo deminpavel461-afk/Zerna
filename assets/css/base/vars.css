@@ -56,6 +56,21 @@
     --shadow-panel: 0 12px 25px #344f3f24;
     --fade-duration: 550ms;
     --fade-offset: 0.875rem;
+    --motion-fast: 180ms;
+    --menu-reveal-duration: 320ms;
+    --menu-reveal-offset: 0.5rem;
+    --button-arrow-shift: 0.1875rem;
+    --menu-steam-color: #fff9ee;
+    --menu-steam-duration: 4800ms;
+    --menu-steam-delay: -1600ms;
+    --menu-steam-rise: -1.5rem;
+    --menu-steam-stroke: 3px;
+    --menu-steam-blur: 2px;
+    --text-reveal-offset: 0.875rem;
+    --text-reveal-delay: 120ms;
+    --card-motion-duration: 240ms;
+    --card-motion-lift: -0.375rem;
+    --card-motion-shadow: 0 14px 28px #344f3f29;
 }
 
 :root {
@@ -77,6 +92,11 @@
     --benefits-icon-bg: var(--sage-light);
     --menu-panel-bg: var(--page-edge);
     --menu-card-bg: var(--paper);
+    --menu-filter-bg: var(--paper);
+    --menu-filter-text: var(--ink);
+    --menu-filter-hover-bg: var(--sage-light);
+    --menu-filter-active-bg: var(--green-dark);
+    --menu-filter-active-text: var(--paper);
     --process-panel-bg: var(--sage);
     --gallery-caption-bg: var(--paper);
     --reviews-bg: var(--sage-light);

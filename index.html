@@ -80,28 +80,42 @@
             <section class="menu section" id="menu" aria-labelledby="menu-title">
                 <div class="container menu__panel">
                     <h2 class="section-title" id="menu-title">Что у нас сегодня</h2>
-                    <p class="section-copy">Напитки, десерты и завтраки</p>
+                    <p class="section-copy">Кофе, выпечка и десерты</p>
+                    <fieldset class="menu__filters">
+                        <legend class="visually-hidden">Категория меню</legend>
+                        <input class="menu__filter-input visually-hidden" type="radio" name="menu-category" id="menu-all" value="all" checked>
+                        <label class="menu__filter" for="menu-all">Все</label>
+                        <input class="menu__filter-input visually-hidden" type="radio" name="menu-category" id="menu-coffee" value="coffee">
+                        <label class="menu__filter" for="menu-coffee">Кофе</label>
+                        <input class="menu__filter-input visually-hidden" type="radio" name="menu-category" id="menu-bakery" value="bakery">
+                        <label class="menu__filter" for="menu-bakery">Выпечка</label>
+                        <input class="menu__filter-input visually-hidden" type="radio" name="menu-category" id="menu-desserts" value="desserts">
+                        <label class="menu__filter" for="menu-desserts">Десерты</label>
+                    </fieldset>
                     <ul class="menu__grid">
-                        <li class="menu__item">
-                            <img class="menu__image" src="assets/images/cappuccino-full.webp" alt="" width="760" height="654" loading="lazy">
+                        <li tabindex="0" class="menu__item card-motion menu__item--coffee">
+                            <div class="menu__photo">
+                                <img class="menu__image" src="assets/images/cappuccino-full.webp" alt="" width="760" height="654" loading="lazy">
+                                <span class="menu__steam" aria-hidden="true"><span></span><span></span><span></span></span>
+                            </div>
                             <div class="menu__item-copy">
-                                <p class="menu__category">Напитки</p>
+                                <p class="menu__category">Кофе</p>
                                 <h3 class="menu__name">Капучино</h3>
                                 <p class="menu__price">260 ₽</p>
                             </div>
                         </li>
-                        <li class="menu__item">
+                        <li tabindex="0" class="menu__item card-motion menu__item--bakery">
                             <img class="menu__image" src="assets/images/croissant-full.webp" alt="" width="760" height="654" loading="lazy">
                             <div class="menu__item-copy">
-                                <p class="menu__category">Десерты</p>
+                                <p class="menu__category">Выпечка</p>
                                 <h3 class="menu__name">Миндальный круассан</h3>
                                 <p class="menu__price">290 ₽</p>
                             </div>
                         </li>
-                        <li class="menu__item">
+                        <li tabindex="0" class="menu__item card-motion menu__item--desserts">
                             <img class="menu__image" src="assets/images/syrniki-full.webp" alt="" width="760" height="654" loading="lazy">
                             <div class="menu__item-copy">
-                                <p class="menu__category">Завтраки</p>
+                                <p class="menu__category">Десерты</p>
                                 <h3 class="menu__name">Сырники</h3>
                                 <p class="menu__price">390 ₽</p>
                             </div>
@@ -138,19 +152,19 @@
                     <h2 class="section-title" id="atmosphere-title">Место, куда возвращаются</h2>
                     <p class="section-copy">Загляните за кофе, устройтесь с ноутбуком или выберите что-нибудь к чашке у витрины.</p>
                     <div class="atmosphere__grid">
-                        <figure class="atmosphere__tile atmosphere__tile--interior">
+                        <figure tabindex="0" class="atmosphere__tile card-motion atmosphere__tile--interior">
                             <img src="assets/images/interior.webp" alt="" width="840" height="416" loading="lazy">
                             <figcaption>Зал</figcaption>
                         </figure>
-                        <figure class="atmosphere__tile atmosphere__tile--barista">
+                        <figure tabindex="0" class="atmosphere__tile card-motion atmosphere__tile--barista">
                             <img src="assets/images/barista.webp" alt="" width="840" height="416" loading="lazy">
                             <figcaption>Бариста</figcaption>
                         </figure>
-                        <figure class="atmosphere__tile atmosphere__tile--display">
+                        <figure tabindex="0" class="atmosphere__tile card-motion atmosphere__tile--display">
                             <img src="assets/images/display.webp" alt="" width="840" height="416" loading="lazy">
                             <figcaption>Витрина</figcaption>
                         </figure>
-                        <figure class="atmosphere__tile atmosphere__tile--guests">
+                        <figure tabindex="0" class="atmosphere__tile card-motion atmosphere__tile--guests">
                             <img src="assets/images/guests.webp" alt="" width="840" height="416" loading="lazy">
                             <figcaption>Гости с ноутбуками</figcaption>
                         </figure>
@@ -171,7 +185,7 @@
                         </ul>
                     </div>
                     <div class="reviews__grid">
-                        <article class="reviews__card">
+                        <article class="reviews__card card-motion" tabindex="0">
                             <div class="reviews__author">
                                 <img class="reviews__portrait" src="assets/images/review-alexey.webp" alt="" width="62" height="62" loading="lazy">
                                 <p><strong>Алексей</strong><span>Кофе с собой</span></p>
@@ -180,7 +194,7 @@
                             <blockquote>«Зашёл за капучино по дороге на работу. Попросил сделать напиток с собой и без сиропа. Забрал стакан и продолжил путь до метро.»</blockquote>
                             <p class="reviews__example">Пример отзыва</p>
                         </article>
-                        <article class="reviews__card">
+                        <article class="reviews__card card-motion" tabindex="0">
                             <div class="reviews__author">
                                 <img class="reviews__portrait" src="assets/images/review-marina.webp" alt="" width="62" height="62" loading="lazy">
                                 <p><strong>Марина</strong><span>Выпечка</span></p>
@@ -189,7 +203,7 @@
                             <blockquote>«Взяла кофе и миндальный круассан. У круассана хрустящая корочка, а внутри мягкая миндальная начинка. Села у окна и спокойно позавтракала перед прогулкой.»</blockquote>
                             <p class="reviews__example">Пример отзыва</p>
                         </article>
-                        <article class="reviews__card">
+                        <article class="reviews__card card-motion" tabindex="0">
                             <div class="reviews__author">
                                 <img class="reviews__portrait" src="assets/images/review-anna.webp" alt="" width="62" height="62" loading="lazy">
                                 <p><strong>Анна</strong><span>Работа в кофейне</span></p>

@@ -69,8 +69,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero__copy {
+    .hero__title,
+    .hero__description,
+    .hero__copy .actions {
         animation: appear var(--fade-duration) ease-out both;
+    }
+
+    .hero__description {
+        animation-delay: var(--text-reveal-delay);
+    }
+
+    .hero__copy .actions {
+        animation-delay: calc(var(--text-reveal-delay) * 2);
     }
 }
 
