@@ -1,0 +1,110 @@
+:root {
+    --page-bg: #faf5ec;
+    --page-color: #243c33;
+    --ink-muted: #465750;
+    --line: #d5d9ca;
+    --focus: #305a6c;
+    --white: #fff9ef;
+    --sage: #507164;
+    --cream: #f8edd9;
+    --sage-soft: #dce9dc;
+    --mint-soft: #d2e6e4;
+    --peach-soft: #f4dbcd;
+
+    --font-body: Manrope, "Segoe UI", Arial, sans-serif;
+    --font-heading: Lora, Georgia, serif;
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-md: 1rem;
+    --text-lg: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    --text-subtitle: clamp(1.2rem, 1.6vw, 1.3125rem);
+    --text-card: clamp(1.45rem, 2.25vw, 2rem);
+    --text-guide: clamp(1.9rem, 3.2vw, 2.75rem);
+    --text-section: clamp(2rem, 3.75vw, 3.375rem);
+    --text-hero: clamp(2.7rem, 6.2vw, 5.5625rem);
+    --text-wordmark: clamp(1.6rem, 3vw, 2.3125rem);
+    --weight-normal: 500;
+    --weight-heavy: 800;
+    --tracking-heading: -0.04em;
+    --tracking-label: 0.1em;
+    --leading-heading: 1.09;
+    --leading-body: 1.6;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-7: 2rem;
+    --space-8: 2.5rem;
+    --space-9: 3.5rem;
+    --section-padding: clamp(2.5rem, 5.2vw, 4.375rem);
+    --container-gutter: clamp(1rem, 6.12vw, 5.5rem);
+    --container-max: 79rem;
+    --reading-width: 31rem;
+    --radius-small: 0.875rem;
+    --radius-button: 1.0625rem;
+    --radius-card: 1.5625rem;
+    --radius-panel: clamp(1.35rem, 2.8vw, 2.5rem);
+    --radius-inner: clamp(0.875rem, 1.95vw, 1.75rem);
+    --radius-pill: 999px;
+    --stroke: 1px;
+    --focus-width: 2px;
+    --tap-size: 2.75rem;
+    --control-height: 3.625rem;
+
+    --shadow-soft: 0 10px 20px #4b5b4530, inset 0 1px 2px #fffdf3ca;
+    --shadow-raised: 0 5px 12px #52645030, inset 0 1px 2px #fffdf3de;
+    --shadow-inset: inset 0 3px 9px #56726323, inset 0 -1px 2px #fffaf2a6;
+}
+
+:root {
+    --button-bg: linear-gradient(135deg, #3d6455, #29493e);
+    --button-hover-bg: linear-gradient(135deg, #35594b, #233e35);
+    --button-active-bg: #233e35;
+    --button-color: var(--white);
+    --button-nav-bg: linear-gradient(135deg, #fffdf7, #ebe0d1);
+    --button-nav-hover-bg: linear-gradient(135deg, #fffdf7, #e0e8db);
+    --button-nav-active-bg: #e0e8db;
+    --button-soft-bg: linear-gradient(135deg, #eaf4e6, #bccfbd);
+    --button-soft-hover-bg: linear-gradient(135deg, #e2f1e4, #aac5b0);
+    --button-soft-active-bg: #aac5b0;
+    --button-light-color: var(--page-color);
+}
+
+:root {
+    --header-border: var(--line);
+    --footer-bg: #e1e9dc;
+    --wordmark-color: var(--page-color);
+    --image-frame-bg: linear-gradient(135deg, #e4f1eb, #a8c7c3);
+    --image-frame-sage-bg: linear-gradient(135deg, #e4eee2, #adc9bd);
+    --hero-accent-color: var(--sage);
+    --hero-location-bg: #e0e9db;
+    --hero-location-hover-bg: #d5e4d2;
+}
+
+:root {
+    --assortment-bg: #f0e8da;
+    --assortment-card-cream: var(--cream);
+    --assortment-card-sage: var(--sage-soft);
+    --assortment-card-mint: var(--mint-soft);
+    --assortment-card-peach: var(--peach-soft);
+    --coffee-pause-icon-bg: #c7dfdb;
+    --coffee-pause-icon-sage-bg: #dde9d8;
+    --home-coffee-bg: linear-gradient(135deg, #eef1e6, #dde8dc);
+    --home-coffee-panel-bg: linear-gradient(135deg, #fcf8ed, #edf1e5);
+    --home-coffee-method-bg: #dce8d8;
+    --home-coffee-pack-bg: #f5f5e8;
+    --home-coffee-icon-bg: #dde9d8;
+    --gifts-bg: #f3e7d9;
+    --gifts-card-sage: #dfe9d5;
+    --gifts-card-mint: #dae9e6;
+    --gifts-art-bg: #fff0da;
+    --gifts-medallion-bg: #fff7e7;
+    --coffee-guide-bg: linear-gradient(135deg, #d9e8da, #c8deda);
+    --coffee-guide-art-bg: #bfd7cb;
+    --coffee-guide-medallion-bg: linear-gradient(135deg, #f5f6e7, #c1d9c7);
+    --faq-bg: #ede8dc;
+    --faq-item-bg: linear-gradient(135deg, #fff9ef, #f3eedf);
+}

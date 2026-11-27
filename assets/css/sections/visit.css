@@ -1,0 +1,34 @@
+.visit__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.visit__address {
+    margin-block-start: var(--space-5);
+    font-size: var(--text-subtitle);
+    font-style: normal;
+}
+
+.visit__hours {
+    margin-block-start: var(--space-1);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+}
+
+.visit__route {
+    margin-block-start: var(--space-6);
+}
+
+.visit__map {
+    inline-size: 100%;
+    block-size: auto;
+}
+
+@media (max-width: 48rem) {
+    .visit__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-5);
+    }
+}

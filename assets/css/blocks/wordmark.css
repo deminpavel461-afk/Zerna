@@ -1,0 +1,15 @@
+.wordmark {
+    display: inline-flex;
+    inline-size: fit-content;
+    min-block-size: var(--tap-size);
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--wordmark-color);
+    font: var(--weight-normal) var(--text-wordmark) / var(--leading-heading) var(--font-heading);
+    letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+}
+
+.wordmark img {
+    flex: none;
+}

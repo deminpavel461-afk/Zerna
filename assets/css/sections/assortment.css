@@ -1,0 +1,90 @@
+.assortment {
+    background: var(--assortment-bg);
+}
+
+.assortment__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
+    align-items: end;
+    gap: var(--space-4);
+    margin-block-end: var(--space-8);
+}
+
+.assortment__heading .section-copy {
+    margin-block-start: 0;
+}
+
+.assortment__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+}
+
+.assortment__card {
+    min-block-size: 12.5rem;
+    padding: var(--space-6);
+    border-radius: var(--radius-card);
+    background: linear-gradient(135deg, var(--white), var(--assortment-card-cream));
+    box-shadow: var(--shadow-soft);
+}
+
+.assortment__card--sage {
+    background: linear-gradient(135deg, var(--white), var(--assortment-card-sage));
+}
+
+.assortment__card--mint {
+    background: linear-gradient(135deg, var(--white), var(--assortment-card-mint));
+}
+
+.assortment__card--peach {
+    background: linear-gradient(135deg, var(--white), var(--assortment-card-peach));
+}
+
+.assortment__icon {
+    display: grid;
+    inline-size: 3rem;
+    block-size: 3rem;
+    place-items: center;
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow-inset);
+}
+
+.assortment__name {
+    margin-block-start: var(--space-4);
+    font: var(--weight-normal) var(--text-card) / var(--leading-heading) var(--font-heading);
+}
+
+.assortment__description {
+    margin-block-start: var(--space-2);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 62rem) {
+    .assortment__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 39rem) {
+    .assortment__heading {
+        grid-template-columns: minmax(0, 1fr);
+        margin-block-end: var(--space-6);
+    }
+
+    .assortment__grid {
+        gap: var(--space-3);
+    }
+
+    .assortment__card {
+        min-block-size: auto;
+        padding: var(--space-4);
+    }
+}
+
+@media (max-width: 22.5rem) {
+    .assortment__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
