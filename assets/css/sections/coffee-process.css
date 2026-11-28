@@ -1,6 +1,7 @@
 .coffee-process__panel {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--layout-grid-gap, 0px);
     overflow: hidden;
     border-radius: var(--radius-panel);
     background: var(--process-panel-bg);
@@ -37,7 +38,8 @@
     inline-size: 100%;
     block-size: 100%;
     max-block-size: 31rem;
-    border-end-start-radius: var(--radius-hero);
+    border-radius: var(--image-radius, 0);
+    border-end-start-radius: var(--image-radius, var(--radius-hero));
     object-fit: cover;
 }
 
@@ -48,6 +50,6 @@
 
     .coffee-process__image {
         block-size: auto;
-        border-end-start-radius: 0;
+        border-end-start-radius: var(--image-radius, 0px);
     }
 }

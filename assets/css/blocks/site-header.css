@@ -1,6 +1,7 @@
 .site-header {
-    position: relative;
-    z-index: 1;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
     background: linear-gradient(125deg, var(--page-bg) 66%, var(--hero-shape-bg) 66%);
 }
 
@@ -33,6 +34,30 @@
     text-underline-offset: var(--space-1);
 }
 
+.site-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
+}
+
+.site-header__count {
+    display: grid;
+    min-inline-size: var(--space-6);
+    min-block-size: var(--space-6);
+    padding-inline: var(--space-1);
+    place-items: center;
+    border-radius: var(--radius-button);
+    background: var(--green-dark);
+    color: var(--paper);
+    font-size: var(--type-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.site-header__nav .site-header__reservation {
+    display: none;
+}
+
 @media (max-width: 62rem) {
     .site-header__inner {
         grid-template-columns: 1fr auto;
@@ -46,13 +71,22 @@
 }
 
 @media (max-width: 34rem) {
-    .site-header__book {
+    .site-header__cart {
         min-block-size: var(--tap-size);
-        padding-inline: var(--space-3);
+        padding-inline: var(--button-padding-inline, var(--space-3));
     }
 
-    .site-header__book img {
+    .site-header__book {
         display: none;
+    }
+
+    .site-header__nav .site-header__reservation {
+        display: inline-flex;
+    }
+
+    .site-header__inner {
+        min-block-size: unset;
+        row-gap: var(--space-1);
     }
 
     .site-header__nav a {

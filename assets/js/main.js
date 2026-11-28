@@ -1,17 +1,9 @@
-(() => {
-    const orderForm = document.querySelector('[data-order-form]');
-
-    if (!orderForm) return;
-
-    const orderTypes = orderForm.querySelectorAll('input[name="order-type"]');
-
-    orderForm.addEventListener('submit', (event) => event.preventDefault());
-
-    document.querySelectorAll('[data-order-link]').forEach((link) => {
-        link.addEventListener('click', () => {
-            const choice = Array.from(orderTypes).find((input) => input.value === link.dataset.orderLink);
-
-            if (choice) choice.checked = true;
-        });
+if (location.protocol !== 'file:' && new URLSearchParams(location.search).get('tweaker') === '1') {
+    import('./modules/tweaker.js').then(({ initTweaker }) => initTweaker()).catch((error) => {
+        console.error('Не удалось открыть Tweaker', error);
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'alert');
+        notice.textContent = 'Не удалось открыть настройки дизайна. Обновите страницу и попробуйте снова.';
+        document.body.prepend(notice);
     });
-})();
+}

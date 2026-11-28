@@ -1,5 +1,5 @@
 html {
-    scroll-padding-block-start: var(--space-4);
+    scroll-padding-block-start: calc(var(--sticky-header-height, 0px) + var(--space-4));
 }
 
 body {
@@ -22,32 +22,68 @@ body {
 }
 
 .container {
-    inline-size: min(100% - var(--container-gutter) * 2, var(--container-width));
+    inline-size: min(100% - var(--layout-gutter, var(--container-gutter)) * 2, var(--container-width));
     margin-inline: auto;
 }
 
 .section {
-    padding-block: var(--section-space);
+    padding-block: var(--layout-section-space, var(--section-space));
 }
 
 .section-title {
-    font: var(--weight-display) var(--type-section) / var(--leading-display) var(--font-display);
-    letter-spacing: var(--tracking-display);
+    font: var(--type-h2-weight, var(--weight-display)) var(--type-h2-size, var(--type-section)) / var(--type-h2-leading, var(--leading-display)) var(--font-display);
+    letter-spacing: var(--type-h2-tracking, var(--tracking-display));
     text-wrap: balance;
 }
 
 .section-label {
     color: var(--green-dark);
-    font-size: var(--type-xs);
-    font-weight: var(--weight-strong);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--type-small-size, var(--type-xs));
+    font-weight: var(--type-small-weight, var(--weight-strong));
+    line-height: var(--type-small-leading, inherit);
+    letter-spacing: var(--type-small-tracking, var(--tracking-label));
     text-transform: uppercase;
 }
 
 .section-copy {
     margin-block-start: var(--space-3);
     color: var(--subtle);
-    font-size: var(--type-lg);
+    font-size: var(--type-paragraph-size, var(--type-lg));
+}
+
+.page :where(.hero__description, .section-copy, .benefits__item p, .reviews__card blockquote) {
+    max-inline-size: var(--paragraph-width, none);
+    font-weight: var(--type-paragraph-weight, inherit);
+    line-height: var(--type-paragraph-leading, inherit);
+    letter-spacing: var(--type-paragraph-tracking, normal);
+}
+
+.page .hero__description {
+    max-inline-size: var(--paragraph-width, 32rem);
+}
+
+.page :is(a:not(.button):not(.wordmark), .site-footer__nav a) {
+    color: var(--theme-link, inherit);
+}
+
+.page :is(.menu__category, .reviews__example, .reviews__sources small, .order-form__footer p) {
+    font-size: var(--type-small-size, var(--type-xs));
+    line-height: var(--type-small-leading, inherit);
+    letter-spacing: var(--type-small-tracking, normal);
+}
+
+.page .visit__note {
+    font-size: var(--type-small-size, var(--type-sm));
+    line-height: var(--type-small-leading, inherit);
+    letter-spacing: var(--type-small-tracking, normal);
+}
+
+.page :is(.menu__category, .reviews__example) {
+    font-weight: var(--type-small-weight, var(--weight-strong));
+}
+
+.page :is(.reviews__sources small, .visit__note, .order-form__footer p) {
+    font-weight: var(--type-small-weight, inherit);
 }
 
 .actions {

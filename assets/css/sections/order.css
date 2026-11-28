@@ -1,11 +1,11 @@
 .order {
-    padding-block-start: var(--space-2);
+    padding-block-start: var(--layout-section-space, var(--space-2));
 }
 
 .order__panel {
     display: grid;
     grid-template-columns: minmax(0, 0.64fr) minmax(0, 1fr);
-    gap: var(--space-6);
+    gap: var(--layout-grid-gap, var(--space-6));
     padding: clamp(var(--space-3), 2.2vw, var(--space-7));
     border-radius: var(--radius-panel);
     background: var(--order-bg);
@@ -27,7 +27,8 @@
 
 .order-form {
     min-inline-size: 0;
-    padding: clamp(var(--space-4), 2vw, var(--space-6));
+    padding: var(--card-padding, clamp(var(--space-4), 2vw, var(--space-6)));
+    border: var(--card-border-width, 0px) solid var(--line);
     border-radius: var(--radius-card);
     background: var(--order-form-bg);
     box-shadow: var(--shadow-panel);
@@ -38,50 +39,18 @@
     border: 0;
 }
 
-.order-form__tabs,
+.order-form__legend {
+    margin-block-end: var(--space-4);
+    padding: 0;
+    color: var(--green-dark);
+    font-weight: var(--weight-strong);
+}
+
 .order-form__fields {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
     margin-block-end: var(--space-4);
-}
-
-.order-form__tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.order-form__tabs label {
-    display: grid;
-    min-block-size: var(--tap-size);
-    place-items: center;
-    padding: var(--space-1);
-    border-radius: var(--radius-small);
-    background: var(--order-option-bg);
-    font-size: var(--type-xs);
-    font-weight: var(--weight-strong);
-    text-align: center;
-    cursor: pointer;
-}
-
-.order-form__tabs label:hover {
-    background: var(--order-option-hover-bg);
-}
-
-.order-form__choice[value="preorder"]:checked ~ .order-form__tabs label[for="type-preorder"],
-.order-form__choice[value="reservation"]:checked ~ .order-form__tabs label[for="type-reservation"],
-.order-form__choice[value="delivery"]:checked ~ .order-form__tabs label[for="type-delivery"] {
-    background: var(--order-option-active-bg);
-    color: var(--order-option-active-text);
-}
-
-.order-form__choice[value="preorder"]:focus-visible ~ .order-form__tabs label[for="type-preorder"],
-.order-form__choice[value="reservation"]:focus-visible ~ .order-form__tabs label[for="type-reservation"],
-.order-form__choice[value="delivery"]:focus-visible ~ .order-form__tabs label[for="type-delivery"] {
-    outline: var(--focus-width) solid var(--outline);
-    outline-offset: var(--space-1);
-}
-
-.order-form__fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .order-form__field {
@@ -96,31 +65,24 @@
     grid-column: 1 / -1;
 }
 
+.menu__volume select,
 .order-form__field input,
 .order-form__field textarea {
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: var(--tap-size);
-    padding: var(--space-2) var(--space-3);
-    border: var(--stroke) solid var(--order-input-border);
-    border-radius: var(--radius-small);
+    padding: var(--field-padding-block, var(--space-2)) var(--field-padding-inline, var(--space-3));
+    border: var(--field-border-width, var(--stroke)) solid var(--order-input-border);
+    border-radius: var(--field-radius, var(--radius-small));
     background: var(--order-input-bg);
+    color: inherit;
+    font-family: inherit;
     font-size: var(--type-md);
     font-weight: var(--weight-medium);
 }
 
 .order-form__field textarea {
     resize: vertical;
-}
-
-.order-form__variant {
-    display: none;
-}
-
-.order-form__choice[value="preorder"]:checked ~ .order-form__variants .order-form__variant--preorder,
-.order-form__choice[value="reservation"]:checked ~ .order-form__variants .order-form__variant--reservation,
-.order-form__choice[value="delivery"]:checked ~ .order-form__variants .order-form__variant--delivery {
-    display: grid;
 }
 
 .order-form__footer {

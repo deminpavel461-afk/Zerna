@@ -1,4 +1,5 @@
 :root {
+    --hero-shade: #141512;
     --page-edge: #9caf9e;
     --page-bg: #f6f0e3;
     --paper: #fff9ee;
@@ -53,11 +54,13 @@
     --focus-width: 2px;
     --tap-size: 2.75rem;
     --button-height: 3.375rem;
-    --shadow-panel: 0 12px 25px #344f3f24;
-    --fade-duration: 550ms;
+    --cart-width: 40rem;
+    --cart-backdrop: #24262091;
+    --shadow-panel: var(--theme-shadow, 0 12px 25px #344f3f24);
+    --fade-duration: var(--theme-motion-duration, 550ms);
     --fade-offset: 0.875rem;
-    --motion-fast: 180ms;
-    --menu-reveal-duration: 320ms;
+    --motion-fast: var(--theme-motion-duration, 180ms);
+    --menu-reveal-duration: var(--theme-motion-duration, 320ms);
     --menu-reveal-offset: 0.5rem;
     --button-arrow-shift: 0.1875rem;
     --menu-steam-color: #fff9ee;
@@ -68,9 +71,9 @@
     --menu-steam-blur: 2px;
     --text-reveal-offset: 0.875rem;
     --text-reveal-delay: 120ms;
-    --card-motion-duration: 240ms;
+    --card-motion-duration: var(--theme-motion-duration, 240ms);
     --card-motion-lift: -0.375rem;
-    --card-motion-shadow: 0 14px 28px #344f3f29;
+    --card-motion-shadow: var(--theme-shadow, 0 14px 28px #344f3f29);
 }
 
 :root {
@@ -91,7 +94,7 @@
     --hero-shape-bg: var(--sage);
     --benefits-icon-bg: var(--sage-light);
     --menu-panel-bg: var(--page-edge);
-    --menu-card-bg: var(--paper);
+    --menu-card-bg: var(--card-surface, var(--paper));
     --menu-filter-bg: var(--paper);
     --menu-filter-text: var(--ink);
     --menu-filter-hover-bg: var(--sage-light);
@@ -100,11 +103,11 @@
     --process-panel-bg: var(--sage);
     --gallery-caption-bg: var(--paper);
     --reviews-bg: var(--sage-light);
-    --reviews-card-bg: var(--paper);
+    --reviews-card-bg: var(--card-surface, var(--paper));
     --order-bg: var(--sage);
-    --order-form-bg: var(--paper);
+    --order-form-bg: var(--card-surface, var(--paper));
     --order-input-bg: #fcf7e9;
-    --order-input-border: #a0a18e;
+    --order-input-border: var(--theme-border, #a0a18e);
     --order-option-bg: var(--sage-light);
     --order-option-hover-bg: #d8e3d4;
     --order-option-active-bg: var(--green-dark);
@@ -114,5 +117,5 @@
 .dark-mode {
     --brand-mark: var(--green);
     --brand-text: var(--paper);
-    --outline: #f0c6a3;
+    --outline: var(--theme-focus, #f0c6a3);
 }

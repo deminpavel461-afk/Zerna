@@ -30,12 +30,13 @@
 
 .visit__map-link {
     display: block;
-    border-radius: var(--radius-panel);
+    border-radius: var(--image-radius, var(--radius-panel));
 }
 
 .visit__map-link img {
     inline-size: 100%;
     block-size: auto;
+    border-radius: var(--image-radius, 0);
 }
 
 @media (max-width: 52rem) {
