@@ -1,7 +1,7 @@
 .hero {
     position: relative;
     isolation: isolate;
-    padding-block: var(--space-4) var(--layout-section-space, var(--section-space));
+    padding-block: var(--space-4) var(--section-space);
 }
 
 .hero::before {
@@ -28,43 +28,24 @@
 .hero__title {
     max-inline-size: 9.25em;
     margin-block-start: var(--space-5);
-    font: var(--type-h1-weight, var(--weight-display)) var(--type-h1-size, var(--type-hero)) / var(--type-h1-leading, var(--leading-display)) var(--font-display);
-    letter-spacing: var(--type-h1-tracking, var(--tracking-display));
+    font: var(--weight-display) var(--type-hero) / var(--leading-display) var(--font-display);
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
 }
 
 .hero__description {
+    max-inline-size: 32rem;
     margin-block: var(--space-5) var(--space-6);
     color: var(--subtle);
-    font-size: var(--type-paragraph-size, var(--type-lg));
+    font-size: var(--type-lg);
 }
 
 .hero__image {
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1.18;
-    border-radius: var(--image-radius, var(--radius-hero));
+    border-radius: var(--radius-hero);
     object-fit: cover;
-    object-position: var(--hero-image-x, 50%) var(--hero-image-y, 50%);
-    scale: var(--hero-image-zoom, none);
-    transform-origin: var(--hero-image-x, 50%) var(--hero-image-y, 50%);
-}
-
-.hero__photo {
-    position: relative;
-    min-inline-size: 0;
-    overflow: hidden;
-    border-radius: var(--image-radius, var(--radius-hero));
-}
-
-.hero__photo::after {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--hero-shade);
-    opacity: var(--hero-shade-opacity, 0);
-    pointer-events: none;
-    content: "";
 }
 
 @media (max-width: 54rem) {

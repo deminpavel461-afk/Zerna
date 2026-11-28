@@ -5,13 +5,13 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-3);
-    padding: var(--button-padding-block, var(--space-2)) var(--button-padding-inline, var(--space-5));
-    border: var(--button-border-width, var(--stroke)) solid var(--button-border-color, transparent);
+    padding: var(--space-2) var(--space-5);
+    border: var(--stroke) solid transparent;
     border-radius: var(--radius-button);
     background: var(--button-bg);
     color: var(--button-text);
-    font-size: var(--button-label-size, var(--type-sm));
-    font-weight: var(--button-label-weight, var(--weight-strong));
+    font-size: var(--type-sm);
+    font-weight: var(--weight-strong);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -21,10 +21,8 @@
     flex: none;
 }
 
-.button:where(:not(.button--light)):hover {
+.button:hover {
     background: var(--button-hover-bg);
-    color: var(--button-hover-text, var(--button-text));
-    border-color: var(--button-hover-border, var(--button-border-color, transparent));
 }
 
 .button:active {
@@ -32,15 +30,13 @@
 }
 
 .button--light {
-    border-color: var(--button-light-border-color, var(--line));
+    border-color: var(--line);
     background: var(--button-light-bg);
     color: var(--button-light-text);
 }
 
 .button--light:hover {
     background: var(--button-light-hover-bg);
-    color: var(--button-light-hover-text, var(--button-light-text));
-    border-color: var(--button-light-hover-border, var(--button-light-border-color, var(--line)));
 }
 
 .button--light:active {

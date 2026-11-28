@@ -73,7 +73,7 @@
 @media (max-width: 34rem) {
     .site-header__cart {
         min-block-size: var(--tap-size);
-        padding-inline: var(--button-padding-inline, var(--space-3));
+        padding-inline: var(--space-3);
     }
 
     .site-header__book {

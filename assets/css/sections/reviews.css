@@ -37,18 +37,17 @@
 .reviews__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--layout-grid-gap, var(--space-3));
+    gap: var(--space-3);
 }
 
 .reviews__card {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding: var(--card-padding, clamp(var(--space-4), 2vw, var(--space-6)));
-    border: var(--card-border-width, var(--stroke)) solid var(--line);
+    padding: clamp(var(--space-4), 2vw, var(--space-6));
+    border: var(--stroke) solid var(--line);
     border-radius: var(--radius-card);
     background: var(--reviews-card-bg);
-    box-shadow: var(--theme-shadow, none);
 }
 
 .reviews__author {
@@ -79,8 +78,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    font: var(--type-h3-weight, var(--weight-display)) var(--type-h3-size, var(--type-card)) / var(--type-h3-leading, 1.15) var(--font-display);
-    letter-spacing: var(--type-h3-tracking, normal);
+    font: var(--weight-display) var(--type-card) / 1.15 var(--font-display);
 }
 
 .reviews__title img {
@@ -89,7 +87,7 @@
 
 .reviews__card blockquote {
     color: var(--subtle);
-    font-size: var(--type-paragraph-size, var(--type-sm));
+    font-size: var(--type-sm);
 }
 
 .reviews__example {

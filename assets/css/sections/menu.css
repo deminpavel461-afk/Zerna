@@ -1,5 +1,5 @@
 .menu {
-    padding-block-start: var(--layout-section-space, var(--space-3));
+    padding-block-start: var(--space-3);
 }
 
 .menu__panel {
@@ -16,8 +16,8 @@
 .menu__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--layout-grid-gap, var(--space-5));
-    inline-size: calc(60% + var(--layout-grid-gap, var(--space-5)) * 0.8);
+    gap: var(--space-5);
+    inline-size: calc(60% + var(--space-5) * 0.8);
     margin-block: var(--space-7);
     margin-inline: auto;
     list-style: none;
@@ -42,8 +42,7 @@
     border-radius: var(--radius-button);
     background: var(--menu-filter-bg);
     color: var(--menu-filter-text);
-    font-size: var(--button-label-size, inherit);
-    font-weight: var(--button-label-weight, var(--weight-strong));
+    font-weight: var(--weight-strong);
     cursor: pointer;
 }
 
@@ -77,16 +76,13 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: var(--card-border-width, 0px) solid var(--line);
     border-radius: var(--radius-card);
-    box-shadow: var(--theme-shadow, none);
     background: var(--menu-card-bg);
 }
 
 .menu__image {
     inline-size: 100%;
     block-size: auto;
-    border-radius: var(--image-radius, 0px);
     flex: none;
 }
 
@@ -129,7 +125,7 @@
     display: flex;
     min-inline-size: 0;
     flex-direction: column;
-    padding: var(--card-padding, var(--space-3) var(--space-5) var(--space-5));
+    padding: var(--space-3) var(--space-5) var(--space-5);
 }
 
 .menu__category {
@@ -140,8 +136,7 @@
 
 .menu__name {
     margin-block: var(--space-1) var(--space-2);
-    font: var(--type-h3-weight, var(--weight-display)) var(--type-h3-size, var(--type-card)) / var(--type-h3-leading, var(--leading-display)) var(--font-display);
-    letter-spacing: var(--type-h3-tracking, normal);
+    font: var(--weight-display) var(--type-card) / var(--leading-display) var(--font-display);
     overflow-wrap: anywhere;
 }
 
@@ -222,7 +217,7 @@
 
 @media (max-width: 54rem) {
     .menu__item-copy {
-        padding: var(--card-padding, var(--space-3));
+        padding: var(--space-3);
     }
 }
 

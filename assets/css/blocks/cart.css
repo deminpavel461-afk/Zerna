@@ -11,7 +11,7 @@ html:has(.cart[open]) {
     padding: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    border: var(--card-border-width, var(--stroke)) solid var(--line);
+    border: var(--stroke) solid var(--line);
     border-radius: var(--radius-card);
     background: var(--order-form-bg);
     color: var(--ink);
@@ -27,7 +27,7 @@ html:has(.cart[open]) {
 }
 
 .cart__content {
-    padding: var(--card-padding, clamp(var(--space-4), 3vw, var(--space-7)));
+    padding: clamp(var(--space-4), 3vw, var(--space-7));
 }
 
 .cart__header {
@@ -45,8 +45,8 @@ html:has(.cart[open]) {
 }
 
 .cart__header h2 {
-    font: var(--type-h2-weight, var(--weight-display)) var(--type-h2-size, var(--type-section)) / var(--type-h2-leading, var(--leading-display)) var(--font-display);
-    letter-spacing: var(--type-h2-tracking, var(--tracking-display));
+    font: var(--weight-display) var(--type-section) / var(--leading-display) var(--font-display);
+    letter-spacing: var(--tracking-display);
     overflow-wrap: anywhere;
 }
 
@@ -166,6 +166,6 @@ html:has(.cart[open]) {
     }
 
     .cart__close {
-        padding-inline: var(--button-padding-inline, var(--space-3));
+        padding-inline: var(--space-3);
     }
 }

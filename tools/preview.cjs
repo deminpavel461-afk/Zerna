@@ -38,5 +38,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(8091, '127.0.0.1', () => {
-    console.log('Zerna Tweaker: http://127.0.0.1:8091/?tweaker=1');
+    console.log('Zerna: http://127.0.0.1:8091/');
 });

@@ -1,11 +1,11 @@
 .order {
-    padding-block-start: var(--layout-section-space, var(--space-2));
+    padding-block-start: var(--space-2);
 }
 
 .order__panel {
     display: grid;
     grid-template-columns: minmax(0, 0.64fr) minmax(0, 1fr);
-    gap: var(--layout-grid-gap, var(--space-6));
+    gap: var(--space-6);
     padding: clamp(var(--space-3), 2.2vw, var(--space-7));
     border-radius: var(--radius-panel);
     background: var(--order-bg);
@@ -27,8 +27,7 @@
 
 .order-form {
     min-inline-size: 0;
-    padding: var(--card-padding, clamp(var(--space-4), 2vw, var(--space-6)));
-    border: var(--card-border-width, 0px) solid var(--line);
+    padding: clamp(var(--space-4), 2vw, var(--space-6));
     border-radius: var(--radius-card);
     background: var(--order-form-bg);
     box-shadow: var(--shadow-panel);
@@ -71,9 +70,9 @@
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: var(--tap-size);
-    padding: var(--field-padding-block, var(--space-2)) var(--field-padding-inline, var(--space-3));
-    border: var(--field-border-width, var(--stroke)) solid var(--order-input-border);
-    border-radius: var(--field-radius, var(--radius-small));
+    padding: var(--space-2) var(--space-3);
+    border: var(--stroke) solid var(--order-input-border);
+    border-radius: var(--radius-small);
     background: var(--order-input-bg);
     color: inherit;
     font-family: inherit;

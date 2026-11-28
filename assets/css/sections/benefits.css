@@ -1,7 +1,7 @@
 .benefits__grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--layout-grid-gap, var(--space-6));
+    gap: var(--space-6);
     margin-block-start: var(--space-7);
     list-style: none;
 }
@@ -27,18 +27,16 @@
 
 .benefits__title {
     min-block-size: 2.45em;
-    font-family: var(--font-benefit-heading, inherit);
-    font-size: var(--type-h3-size, var(--type-lg));
-    font-weight: var(--type-h3-weight, var(--weight-strong));
-    line-height: var(--type-h3-leading, 1.2);
-    letter-spacing: var(--type-h3-tracking, normal);
+    font-size: var(--type-lg);
+    font-weight: var(--weight-strong);
+    line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
 .benefits__item p {
     margin-block-start: var(--space-2);
     color: var(--subtle);
-    font-size: var(--type-paragraph-size, var(--type-sm));
+    font-size: var(--type-sm);
 }
 
 @media (max-width: 61rem) {
@@ -55,6 +53,6 @@
 @media (max-width: 37rem) {
     .benefits__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--layout-grid-gap, var(--space-5) var(--space-4));
+        gap: var(--space-5) var(--space-4);
     }
 }
