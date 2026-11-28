@@ -75,7 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
 - В `main.js` нет встроенной логики — только импорты и init-вызовы
 - Каждый модуль сам проверяет, есть ли его элементы на странице, прежде чем работать
 
-## Сборка (`assets/build/main.js`)
+## Сборка
+
+В статической версии классические скрипты с `defer` объединяются в
+`dist/assets/js/main.js` по [правилам публикации](../deployment.md).
+
+### PHP-этап (`assets/build/main.js`)
 
 Страницы не грузят `main.js` и его модули по одному: `bin/build-assets.php`
 собирает граф импортов от `main.js` в `assets/build/main.js`, каждый модуль —

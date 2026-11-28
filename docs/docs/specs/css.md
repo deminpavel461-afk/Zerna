@@ -32,7 +32,13 @@
 - `sections/` — секции страниц
 - `utils/` — редкие утилитарные классы, только если без них никак
 
-## Сборка (`assets/build/main.css`)
+## Сборка
+
+Для статической версии действуют [правила публикации](../deployment.md).
+Сборщик объединяет CSS в `dist/assets/css/main.css` и добавляет версию
+в ссылку в `dist/index.html`.
+
+### PHP-этап (`assets/build/main.css`)
 
 Страницы не подключают `main.css` с цепочкой `@import`: `bin/build-assets.php`
 встраивает каждый `@import` в `assets/build/main.css`, переписывает относительные

@@ -2,7 +2,9 @@ const http = require('node:http');
 const { createReadStream, realpathSync, statSync } = require('node:fs');
 const path = require('node:path');
 
-const root = realpathSync(path.join(__dirname, '..'));
+const distribution = process.argv.includes('--dist');
+const root = realpathSync(path.join(__dirname, '..', distribution ? 'dist' : '.'));
+const port = distribution ? 8092 : 8091;
 const types = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
@@ -10,6 +12,7 @@ const types = {
     '.svg': 'image/svg+xml',
     '.ttf': 'font/ttf',
     '.webp': 'image/webp',
+    '.txt': 'text/plain; charset=utf-8',
 };
 
 const server = http.createServer((request, response) => {
@@ -17,7 +20,7 @@ const server = http.createServer((request, response) => {
         const { pathname } = new URL(request.url, 'http://127.0.0.1');
         const resource = pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
         if (!['GET', 'HEAD'].includes(request.method)
-            || !/^\/(?:index\.html|assets\/(?:[\w-]+\/)*[\w-]+\.[\w]+)$/.test(resource)) {
+            || !/^\/(?:index\.html|llms\.txt|assets\/(?:[\w-]+\/)*[\w-]+\.[\w]+)$/.test(resource)) {
             response.writeHead(404).end();
             return;
         }
@@ -37,6 +40,6 @@ const server = http.createServer((request, response) => {
     }
 });
 
-server.listen(8091, '127.0.0.1', () => {
-    console.log('Zerna: http://127.0.0.1:8091/');
+server.listen(port, '127.0.0.1', () => {
+    console.log(`Zerna: http://127.0.0.1:${port}/`);
 });

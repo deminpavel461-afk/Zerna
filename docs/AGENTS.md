@@ -32,7 +32,7 @@
 | Разметка  | HTML5, семантика, доступность WCAG 2.1 AA                                          |
 | Стили     | Чистый CSS, BEM, `@import`, CSS-переменные. Без SCSS/Tailwind/CSS-in-JS/фреймворков |
 | JS        | Нативный ES2020+, ES modules. Без jQuery, фреймворков, TypeScript, сборщиков       |
-| Сборка    | Только собственный `bin/build-assets.php` (CSS + JS в `assets/build/`)             |
+| Сборка    | Статическая публикация — `node tools/build-dist.cjs` в `dist/`. PHP-сборка относится к серверному этапу. |
 | Картинки  | GD, загрузки сохраняются в webp; иконки — SVG                                      |
 
 Единственное разрешённое исключение во внешних JS-библиотеках — CodeMirror 6
@@ -71,6 +71,7 @@
 | [docs/product/dod-global.md](docs/product/dod-global.md) | Перед сдачей **любой** задачи — общий Definition of Done |
 | [docs/design/direction.md](docs/design/direction.md) | Любая вёрстка и стили |
 | [docs/design/refs/](docs/design/refs/) | Визуальные референсы к дизайн-направлению |
+| [docs/deployment.md](docs/deployment.md) | Подготовка и проверка дистрибутива перед публикацией |
 | [docs/ai-rules/ai-rules.md](docs/ai-rules/ai-rules.md) | Всегда — правила поведения агента |
 | [docs/ai-rules/change-policy.md](docs/ai-rules/change-policy.md) | Всегда — как дробить изменения |
 | [docs/specs/php.md](docs/specs/php.md) | Контроллеры, модели, сервисы, валидаторы, роутинг, БД, шаблоны `.tpl`, загрузки, rich-text на сервере |
@@ -170,6 +171,10 @@
 ## Сборка ассетов
 
 В статической версии `index.html` подключает `assets/css/main.css` напрямую.
+Перед каждой выгрузкой статического сайта выполняй `node tools/build-dist.cjs` и проверяй
+результат по [правилам публикации](docs/deployment.md). На хостинг выгружай содержимое
+`dist/`, включая `.htaccess`. Правки вноси в исходники, затем пересобирай.
+
 Правила сборки ниже относятся к этапу с PHP.
 
 - `bin/build-assets.php` собирает `assets/css/main.css` и `assets/js/main.js` в `assets/build/`.
