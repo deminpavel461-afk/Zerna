@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зёрна · варианты навигации</title>
+    <link rel="stylesheet" href="assets/css/base/fonts.css">
+    <style>
+        :root {
+            --paper: #fff9ee;
+            --cream: #f6f0e3;
+            --canvas: #e6ebdf;
+            --ink: #242620;
+            --pine: #2e5040;
+            --sage: #c4cfbe;
+            --pale-sage: #dce5d7;
+            --orange: #c9622a;
+            --orange-ink: #201000;
+            --terracotta: #a94722;
+            --line: #aab6a6;
+            --body-font: Manrope, system-ui, sans-serif;
+            --display-font: Nunito, system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: var(--canvas); color: var(--ink); font: 600 1rem / 1.5 var(--body-font); }
+        :focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+        a { color: inherit; }
+
+        .gallery {
+            inline-size: min(100% - clamp(1rem, 6vw, 4rem), 74rem);
+            margin-inline: auto;
+            padding-block: clamp(1.5rem, 5vw, 3.5rem);
+        }
+
+        .gallery__title {
+            margin: 0 0 1.5rem;
+            color: var(--pine);
+            font: 900 clamp(2rem, 5vw, 3.5rem) / 1.02 var(--display-font);
+            letter-spacing: -.045em;
+        }
+
+        .gallery__art { position: absolute; inline-size: 0; block-size: 0; }
+        .example + .example { margin-block-start: 1.75rem; }
+        .example__title { margin: 0 0 .625rem; font: 900 clamp(1.25rem, 2vw, 1.625rem) / 1.15 var(--display-font); }
+        .example__frame { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--cream); }
+
+        .header-demo {
+            --nav-background: transparent;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: .5rem clamp(.5rem, 2vw, 1.5rem);
+            padding: .625rem clamp(.625rem, 2vw, 1.5rem);
+            border-start-start-radius: inherit;
+            border-start-end-radius: inherit;
+            border-block-end: 1px solid var(--line);
+            background: var(--cream);
+            color: var(--pine);
+        }
+
+        .header-demo--pill { --nav-background: var(--pale-sage); }
+        .header-demo--solid { background: var(--sage); }
+        .header-demo--current { background: linear-gradient(125deg, var(--cream) 69%, var(--sage) 69%); }
+        .header-demo--two-rows { --nav-background: var(--pale-sage); }
+
+        .header-demo__logo { display: flex; inline-size: fit-content; align-items: center; min-block-size: 2.75rem; }
+        .header-demo__logo svg { display: block; inline-size: clamp(6.875rem, 12vw, 8.75rem); block-size: auto; }
+        .header-demo__logo-name { fill: currentColor; font-family: var(--display-font); font-weight: 1000; }
+        .header-demo__logo-accent { fill: var(--terracotta); }
+
+        .header-demo__nav {
+            display: flex;
+            justify-self: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+            column-gap: clamp(.5rem, 1.5vw, 1.125rem);
+            padding-inline: .625rem;
+            border-radius: 1.25rem;
+            background: var(--nav-background);
+        }
+
+        .header-demo__link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 2.75rem;
+            color: var(--ink);
+            font-size: clamp(.8125rem, 1.5vw, .9375rem);
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .header-demo__link:hover { text-decoration: underline; text-underline-offset: .3em; }
+        .header-demo__link[aria-current="location"]::after {
+            position: absolute;
+            inset: auto 0 .35rem;
+            block-size: 3px;
+            border-radius: 3px;
+            background: var(--terracotta);
+            content: "";
+        }
+
+        .header-demo__actions { display: flex; grid-column: 3; grid-row: 1; align-items: center; gap: .5rem; }
+        .header-demo__action {
+            display: inline-flex;
+            align-items: center;
+            gap: .375rem;
+            min-block-size: 2.75rem;
+            padding-inline: .75rem;
+            border: 1px solid var(--line);
+            border-radius: .8rem;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: .8125rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .header-demo__action--book { border-color: var(--orange); background: var(--orange); color: var(--orange-ink); }
+        .header-demo__action:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .header-demo__book-link { display: none; }
+        .header-demo__count { min-inline-size: 1.25rem; border-radius: .75rem; background: var(--pine); color: var(--paper); text-align: center; }
+        .header-demo__cart { position: relative; }
+        .header-demo__cart summary::-webkit-details-marker { display: none; }
+        .header-demo__cart-message {
+            position: absolute;
+            z-index: 2;
+            inset: calc(100% + .375rem) 0 auto auto;
+            inline-size: max-content;
+            margin: 0;
+            padding: .75rem;
+            border: 1px solid var(--line);
+            border-radius: .75rem;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: .875rem;
+        }
+
+        .header-demo--two-rows .header-demo__nav {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            justify-self: stretch;
+            border-radius: .65rem;
+        }
+
+        .hero-sample {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            align-items: center;
+            gap: 1rem;
+            padding: .65rem clamp(.75rem, 2vw, 1.5rem);
+            border-end-start-radius: inherit;
+            border-end-end-radius: inherit;
+            background: linear-gradient(120deg, var(--cream) 58%, var(--sage) 58%);
+        }
+
+        .hero-sample__title { margin: 0; font: 900 clamp(1rem, 2.7vw, 1.875rem) / 1.12 var(--display-font); }
+        .hero-sample__image { display: block; inline-size: 100%; block-size: clamp(3.75rem, 8vw, 5rem); border-radius: .75rem; object-fit: cover; object-position: center 70%; }
+
+        @media (max-width: 58rem) {
+            .header-demo { grid-template-columns: minmax(0, 1fr) auto; }
+            .header-demo__actions { grid-column: 2; }
+            .header-demo__nav { grid-column: 1 / -1; grid-row: 2; }
+        }
+
+        @media (max-width: 35rem) {
+            .header-demo__nav { justify-self: stretch; justify-content: start; }
+            .header-demo__action--book { display: none; }
+            .header-demo__book-link { display: inline-flex; }
+            .header-demo__link[aria-current="location"]::after { inset-block-end: .4rem; }
+        }
+    </style>
+</head>
+<body>
+    <svg class="gallery__art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+            <path id="preview-bean" fill-rule="evenodd" d="M.2 7C-.8 1.9 3.8-1.7 8.4.7c4.3 2.2 6.9 7.1 5.8 10.2-1.2 3.5-5.6 4.5-9.1 2.4C2.5 11.8.8 9.8.2 7Zm2.5-4.5c.2 4.1 5.5 4.2 5.8 9.4 1.3-3.3-1.4-5.3-3.5-7.1-1-.9-1.8-1.5-2.3-2.3Z"/>
+            <symbol id="preview-logo" viewBox="0 0 364 104">
+                <g transform="translate(1 10)">
+                    <path class="header-demo__logo-accent" d="M22 53a17 17 0 0 1 34 0Z"/>
+                    <path fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" d="M6 78V41a33 33 0 0 1 66 0v37Z"/>
+                    <path fill="none" stroke="currentColor" stroke-width="5" d="M7 53h64M39 54v22"/>
+                </g>
+                <text class="header-demo__logo-name" x="224" y="83" text-anchor="middle" font-size="91" letter-spacing="-4">Зерна</text>
+                <use class="header-demo__logo-accent" href="#preview-bean" transform="translate(156 20) rotate(-16 7 7)"/>
+                <use class="header-demo__logo-accent" href="#preview-bean" transform="translate(177 20) rotate(15 7 7)"/>
+            </symbol>
+        </defs>
+    </svg>
+    <main class="gallery">
+        <h1 class="gallery__title">Шапка сайта «Зёрна»</h1>
+        <section class="example" aria-labelledby="pill-title">
+            <h2 class="example__title" id="pill-title">1. Навигация на шалфейной плашке</h2>
+            <div class="example__frame">
+                <div class="header-demo header-demo--pill">
+                    <a class="header-demo__logo" href="index.html" aria-label="Лендинг кофейни «Зёрна»"><svg viewBox="0 0 364 104" width="140" height="40" aria-hidden="true"><use href="#preview-logo"/></svg></a>
+                    <nav class="header-demo__nav" aria-labelledby="pill-title">
+                        <a class="header-demo__link" href="index.html#menu">Меню</a>
+                        <a class="header-demo__link" href="index.html#benefits">Почему у нас</a>
+                        <a class="header-demo__link" href="index.html#atmosphere">Атмосфера</a>
+                        <a class="header-demo__link" href="index.html#reviews">Отзывы</a>
+                        <a class="header-demo__link" href="index.html#visit">Контакты</a>
+                        <a class="header-demo__link header-demo__book-link" href="index.html#order">Бронь</a>
+                    </nav>
+                    <div class="header-demo__actions">
+                        <a class="header-demo__action header-demo__action--book" href="index.html#order">Заказать столик</a>
+                        <details class="header-demo__cart">
+                            <summary class="header-demo__action">Корзина <span class="header-demo__count">0</span></summary>
+                            <p class="header-demo__cart-message">Корзина пуста</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="hero-sample">
+                    <p class="hero-sample__title">Кофе, ради которого остаются</p>
+                    <img class="hero-sample__image" src="assets/images/hero.webp" alt="" width="420" height="80">
+                </div>
+            </div>
+        </section>
+        <section class="example" aria-labelledby="solid-title">
+            <h2 class="example__title" id="solid-title">2. Шапка на сплошном фоне</h2>
+            <div class="example__frame">
+                <div class="header-demo header-demo--solid">
+                    <a class="header-demo__logo" href="index.html" aria-label="Лендинг кофейни «Зёрна»"><svg viewBox="0 0 364 104" width="140" height="40" aria-hidden="true"><use href="#preview-logo"/></svg></a>
+                    <nav class="header-demo__nav" aria-labelledby="solid-title">
+                        <a class="header-demo__link" href="index.html#menu">Меню</a>
+                        <a class="header-demo__link" href="index.html#benefits">Почему у нас</a>
+                        <a class="header-demo__link" href="index.html#atmosphere">Атмосфера</a>
+                        <a class="header-demo__link" href="index.html#reviews">Отзывы</a>
+                        <a class="header-demo__link" href="index.html#visit">Контакты</a>
+                        <a class="header-demo__link header-demo__book-link" href="index.html#order">Бронь</a>
+                    </nav>
+                    <div class="header-demo__actions">
+                        <a class="header-demo__action header-demo__action--book" href="index.html#order">Заказать столик</a>
+                        <details class="header-demo__cart">
+                            <summary class="header-demo__action">Корзина <span class="header-demo__count">0</span></summary>
+                            <p class="header-demo__cart-message">Корзина пуста</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="hero-sample">
+                    <p class="hero-sample__title">Кофе, ради которого остаются</p>
+                    <img class="hero-sample__image" src="assets/images/hero.webp" alt="" width="420" height="80">
+                </div>
+            </div>
+        </section>
+        <section class="example" aria-labelledby="current-title">
+            <h2 class="example__title" id="current-title">3. Акцент на текущем разделе</h2>
+            <div class="example__frame">
+                <div class="header-demo header-demo--current">
+                    <a class="header-demo__logo" href="index.html" aria-label="Лендинг кофейни «Зёрна»"><svg viewBox="0 0 364 104" width="140" height="40" aria-hidden="true"><use href="#preview-logo"/></svg></a>
+                    <nav class="header-demo__nav" aria-labelledby="current-title">
+                        <a class="header-demo__link" href="index.html#menu" aria-current="location">Меню</a>
+                        <a class="header-demo__link" href="index.html#benefits">Почему у нас</a>
+                        <a class="header-demo__link" href="index.html#atmosphere">Атмосфера</a>
+                        <a class="header-demo__link" href="index.html#reviews">Отзывы</a>
+                        <a class="header-demo__link" href="index.html#visit">Контакты</a>
+                        <a class="header-demo__link header-demo__book-link" href="index.html#order">Бронь</a>
+                    </nav>
+                    <div class="header-demo__actions">
+                        <a class="header-demo__action header-demo__action--book" href="index.html#order">Заказать столик</a>
+                        <details class="header-demo__cart">
+                            <summary class="header-demo__action">Корзина <span class="header-demo__count">0</span></summary>
+                            <p class="header-demo__cart-message">Корзина пуста</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="hero-sample">
+                    <p class="hero-sample__title">Кофе, ради которого остаются</p>
+                    <img class="hero-sample__image" src="assets/images/hero.webp" alt="" width="420" height="80">
+                </div>
+            </div>
+        </section>
+        <section class="example" aria-labelledby="rows-title">
+            <h2 class="example__title" id="rows-title">4. Навигация отдельной строкой</h2>
+            <div class="example__frame">
+                <div class="header-demo header-demo--two-rows">
+                    <a class="header-demo__logo" href="index.html" aria-label="Лендинг кофейни «Зёрна»"><svg viewBox="0 0 364 104" width="140" height="40" aria-hidden="true"><use href="#preview-logo"/></svg></a>
+                    <div class="header-demo__actions">
+                        <a class="header-demo__action header-demo__action--book" href="index.html#order">Заказать столик</a>
+                        <details class="header-demo__cart">
+                            <summary class="header-demo__action">Корзина <span class="header-demo__count">0</span></summary>
+                            <p class="header-demo__cart-message">Корзина пуста</p>
+                        </details>
+                    </div>
+                    <nav class="header-demo__nav" aria-labelledby="rows-title">
+                        <a class="header-demo__link" href="index.html#menu">Меню</a>
+                        <a class="header-demo__link" href="index.html#benefits">Почему у нас</a>
+                        <a class="header-demo__link" href="index.html#atmosphere">Атмосфера</a>
+                        <a class="header-demo__link" href="index.html#reviews">Отзывы</a>
+                        <a class="header-demo__link" href="index.html#visit">Контакты</a>
+                        <a class="header-demo__link header-demo__book-link" href="index.html#order">Бронь</a>
+                    </nav>
+                </div>
+                <div class="hero-sample">
+                    <p class="hero-sample__title">Кофе, ради которого остаются</p>
+                    <img class="hero-sample__image" src="assets/images/hero.webp" alt="" width="420" height="80">
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -2,7 +2,6 @@
     const cart = document.querySelector('[data-cart]');
     if (!cart) return;
 
-    const header = document.querySelector('.site-header');
     const count = document.querySelector('[data-cart-count]');
     const feedback = document.querySelector('[data-cart-feedback]');
     const closeButton = cart.querySelector('[data-cart-close]');
@@ -20,11 +19,6 @@
         style: 'currency', currency: 'RUB', maximumFractionDigits: 0,
     });
     let opener;
-
-    function updateHeaderHeight() {
-        const height = Math.ceil(header.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--sticky-header-height', `${height}px`);
-    }
 
     function updateMethod() {
         const method = methods.find((radio) => radio.checked).value;
@@ -187,8 +181,6 @@
     document.querySelectorAll('[data-demo-form]').forEach((form) => {
         form.addEventListener('submit', (event) => event.preventDefault());
     });
-    updateHeaderHeight();
-    new ResizeObserver(updateHeaderHeight).observe(header);
     updateMethod();
     updateTotals();
 })();

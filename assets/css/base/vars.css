@@ -6,11 +6,13 @@
     --subtle: #494e44;
     --sage: #c4cfbe;
     --sage-light: #e6ebdf;
+    --sage-deep: #b0c4af;
     --green: #3f624f;
     --green-dark: #2e5040;
     --line: #d8d8c7;
     --outline: #305860;
     --orange: #c9622a;
+    --terracotta: #a94722;
     --orange-ink: #201000;
     --font-body: Manrope, "Segoe UI", Arial, sans-serif;
     --font-display: Nunito, "Segoe UI", Arial, sans-serif;
@@ -62,6 +64,10 @@
     --menu-reveal-duration: 320ms;
     --menu-reveal-offset: 0.5rem;
     --button-arrow-shift: 0.1875rem;
+    --button-animated-arrow-shift: 0.3125rem;
+    --button-animated-lift: 0.125rem;
+    --button-phone-ring-duration: 480ms;
+    --button-phone-ring-angle: 14deg;
     --menu-steam-color: #fff9ee;
     --menu-steam-duration: 4800ms;
     --menu-steam-delay: -1600ms;
@@ -77,6 +83,7 @@
 
 :root {
     --button-bg: var(--orange);
+    --button-gradient: linear-gradient(115deg, #ffe1ac55, #ffe1ac00 76%);
     --button-text: var(--orange-ink);
     --button-hover-bg: #db793f;
     --button-active-bg: #c86939;
@@ -86,24 +93,29 @@
     --button-light-active-bg: #ebdcc2;
     --button-disabled-bg: #e8deca;
     --button-disabled-text: #4e4b41;
-    --brand-mark: var(--green-dark);
-    --brand-text: var(--ink);
-    --footer-bg: var(--green-dark);
+    --wordmark-color: var(--green-dark);
+    --wordmark-accent: var(--terracotta);
+    --wordmark-weight: 1000;
+    --site-header-nav-bg: linear-gradient(115deg, var(--sage-light), #dce5d7) #dce5d7;
+    --site-header-nav-current: var(--terracotta);
+    --site-header-nav-indicator-size: 0.1875rem;
+    --footer-bg: linear-gradient(110deg, var(--green-dark), #416c54) var(--green-dark);
     --footer-text: var(--paper);
-    --hero-shape-bg: var(--sage);
+    --hero-bg: radial-gradient(ellipse at 22% 40%, var(--paper), transparent 68%);
+    --hero-shape-bg: linear-gradient(150deg, var(--sage-light), var(--sage) 48%, var(--sage-deep)) var(--sage);
     --benefits-icon-bg: var(--sage-light);
-    --menu-panel-bg: var(--page-edge);
+    --menu-panel-bg: linear-gradient(145deg, #d7e1cf, var(--sage) 44%, #a9bfa9) var(--sage);
     --menu-card-bg: var(--paper);
     --menu-filter-bg: var(--paper);
     --menu-filter-text: var(--ink);
     --menu-filter-hover-bg: var(--sage-light);
     --menu-filter-active-bg: var(--green-dark);
     --menu-filter-active-text: var(--paper);
-    --process-panel-bg: var(--sage);
+    --process-panel-bg: linear-gradient(155deg, var(--sage-light), var(--sage) 56%, var(--sage-deep)) var(--sage);
     --gallery-caption-bg: var(--paper);
-    --reviews-bg: var(--sage-light);
+    --reviews-bg: linear-gradient(160deg, var(--sage-light), #d5dfd0) var(--sage-light);
     --reviews-card-bg: var(--paper);
-    --order-bg: var(--sage);
+    --order-bg: linear-gradient(145deg, var(--sage-light), var(--sage) 58%, var(--sage-deep)) var(--sage);
     --order-form-bg: var(--paper);
     --order-input-bg: #fcf7e9;
     --order-input-border: #a0a18e;
@@ -114,7 +126,7 @@
 }
 
 .dark-mode {
-    --brand-mark: var(--green);
-    --brand-text: var(--paper);
+    --wordmark-color: var(--paper);
+    --wordmark-accent: #f1ad7b;
     --outline: #f0c6a3;
 }

@@ -2,6 +2,7 @@
     position: relative;
     isolation: isolate;
     padding-block: var(--space-4) var(--section-space);
+    background: var(--hero-bg);
 }
 
 .hero::before {
