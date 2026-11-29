@@ -127,7 +127,9 @@
 - `<!DOCTYPE html>`, `lang`, `UTF-8`, `viewport`, `description`, уникальный `<title>` на каждой странице.
 - Семантика: один `<main>`, один `<h1>`, заголовки без пропуска уровней, у `<section>` есть заголовок.
 - Формы: `<label for>` у каждого поля, `autocomplete`, `aria-describedby` для ошибок, `type="submit"`.
-- `<img>`: всегда `alt`, `width`, `height`; загруженные картинки — только через
+- `<img>`: всегда `alt`, `width`, `height`. Для статического растра
+  добавляй обычный и Retina-вариант в `srcset` и точный `sizes`.
+  SVG масштабируется сам. Для загружаемых картинок на этапе PHP используй
   `templates/components/responsive-image.tpl`.
 - `<button>` — для действий, `<a href>` — для навигации. `target="_blank"` только с `rel="noopener noreferrer"`.
 - В своей разметке — `<strong>`/`<em>`, а не `<b>`/`<i>`. В пользовательском rich-text `<b>`/`<i>`

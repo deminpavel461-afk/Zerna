@@ -12,6 +12,8 @@ const types = {
     '.svg': 'image/svg+xml',
     '.ttf': 'font/ttf',
     '.webp': 'image/webp',
+    '.png': 'image/png',
+    '.webmanifest': 'application/manifest+json; charset=utf-8',
     '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -20,7 +22,7 @@ const server = http.createServer((request, response) => {
         const { pathname } = new URL(request.url, 'http://127.0.0.1');
         const resource = pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
         if (!['GET', 'HEAD'].includes(request.method)
-            || !/^\/(?:index\.html|llms\.txt|assets\/(?:[\w-]+\/)*[\w-]+\.[\w]+)$/.test(resource)) {
+            || !/^\/(?:index\.html|llms\.txt|manifest\.webmanifest|assets\/(?:[\w-]+\/)*[\w-]+\.[\w]+)$/.test(resource)) {
             response.writeHead(404).end();
             return;
         }

@@ -24,7 +24,7 @@ function localReference(value, from) {
     if (!pathname) return null;
     if (pathname.startsWith('/')) throw new Error(`Используйте относительный путь в ${from}: ${value}`);
     const file = path.posix.join(path.posix.dirname(from), decodeURIComponent(pathname));
-    if (from === 'index.html' && file === 'llms.txt') return { file, suffix };
+    if (from === 'index.html' && ['llms.txt', 'manifest.webmanifest'].includes(file)) return { file, suffix };
     if (!file.startsWith('assets/') || !/^[\w./-]+$/.test(file)) throw new Error(`Недопустимый путь в ${from}: ${value}`);
     return { file, suffix };
 }
@@ -89,7 +89,23 @@ function build() {
     html = html.replace(bundleMarker, `<script src="${versioned(jsBundle, js)}" defer></script>`);
 
     files.set('llms.txt', fs.readFileSync(path.join(root, 'llms.txt')));
-    if (/\bsrcset\s*=/i.test(html)) throw new Error('Для srcset нужно добавить разбор вариантов в сборщик.');
+    const manifestFile = 'manifest.webmanifest';
+    const manifest = fs.readFileSync(path.join(root, manifestFile));
+    for (const icon of JSON.parse(manifest).icons) {
+        const ref = localReference(icon.src, manifestFile);
+        if (!ref) throw new Error(`Иконка приложения должна быть локальной: ${icon.src}`);
+        include(ref.file);
+    }
+    files.set(manifestFile, manifest);
+
+    for (const [, , value] of html.matchAll(/\bsrcset\s*=\s*(["'])(.*?)\1/gis)) {
+        for (const candidate of value.split(',')) {
+            const entry = /^(\S+)\s+(?:[1-9]\d*w|(?:[1-9]\d*)(?:\.\d+)?x)$/.exec(candidate.trim());
+            const ref = entry && localReference(entry[1], 'index.html');
+            if (!ref) throw new Error(`Недопустимый вариант srcset: ${candidate.trim()}`);
+            include(ref.file);
+        }
+    }
     for (const match of html.matchAll(/\b(?:src|href|poster)\s*=\s*(["'])(.*?)\1/gi)) {
         const ref = localReference(match[2], 'index.html');
         if (ref && !files.has(ref.file)) include(ref.file);
